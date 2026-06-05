@@ -1,0 +1,285 @@
+<ion-content [fullscreen]="true">
+<ion-header [translucent]="true">
+    <ion-toolbar style="padding-top: 50px;">
+        <ion-buttons slot="start">
+            <ion-button (click)="exit()" style="color: #f9f9f9;">
+                <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title style="color: #f9f9f9;padding-left: 100px;">Note Details</ion-title>
+        <ion-buttons slot="end">
+          <ion-menu-button autoHide="false" (click)="logout()" style="color: #f9f9f9;">
+              <ion-icon name="log-out-outline"></ion-icon>
+          </ion-menu-button>
+      </ion-buttons>
+
+    </ion-toolbar>
+</ion-header>
+
+
+
+<!-- <ion-content [fullscreen]="true" style="background-color: #efefef;"> -->
+
+    <ion-card *ngFor="let item of searchdts.pwa_det">
+
+        <ion-card-header class="profileHeader ">
+            <ion-row>
+                <ion-col col-10 text-start text-wrap>
+                    <div class="profile">
+                        <span class="profileDetails">{{item.CREATENAME}}</span>
+                        <br />
+                        <span class="depDetails">{{item.DEP_NAME}}</span>
+                    </div>
+                </ion-col>
+            </ion-row>
+        </ion-card-header>
+
+
+
+        <ion-card-content>
+            <br />
+            <ion-row>
+                <ion-col size="4">
+                    <div>NOTE ID </div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div>{{item.NOTE_ID}}</div>
+
+                </ion-col>
+            </ion-row>
+
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>SUBJECT</div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div>{{item.SUBJECT}} </div>
+
+                </ion-col>
+            </ion-row>
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>NOTE TYPE </div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div>{{item.DOC_NAME}} </div>
+                </ion-col>
+            </ion-row>
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>CREATE DATE </div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div>{{item.CREATEDDATE}} </div>
+                </ion-col>
+            </ion-row>
+
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>FIRM</div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div>{{item.FIRM}}</div>
+                </ion-col>
+            </ion-row>
+
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>STATUS</div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div><b>{{item.STATUS}} </b></div>
+
+                </ion-col>
+            </ion-row>
+
+            <ion-row>
+                <ion-col size="4">
+                    <div>PRIORITY </div>
+                </ion-col>
+                <ion-col size="1"> :</ion-col>
+                <ion-col size="7">
+                    <div *ngIf="item.PRIORITY==1"
+                        style="background-color: red;color: white;border-radius: 5px;text-align: center;width:100px">
+                        High</div>
+                    <div *ngIf="item.PRIORITY==2"
+                        style="background-color: orange;color: red;border-radius: 5px;text-align: center;width:100px">
+                        Medium</div>
+                    <div *ngIf="item.PRIORITY==3"
+                        style="background-color: yellow;color: red;border-radius: 5px;text-align: center;width:100px">
+                        Low</div>
+                </ion-col>
+            </ion-row>
+
+
+            <ion-row *ngIf="attachcount!=0" style="margin-top:15px !important">
+                <ion-col col-6>
+                    <button ion-button class="but" *ngIf="hide1==0" clear (click)="opencontent()">
+                        <ion-icon name="document" color="mana_yellow;"></ion-icon>&nbsp;&nbsp; Show Content
+                    </button>
+                    <button ion-button class="buthide" *ngIf="hide1==1" clear (click)="opencontent()">
+                        <ion-icon name="caret-up-circle-outline"></ion-icon>&nbsp;&nbsp;Hide Content
+                    </button>
+                </ion-col>
+
+                <ion-col col-6>
+
+                    <button ion-button class="but" *ngIf="hide2==0" clear (click)="viewattachment()">
+                        <ion-icon name="attach"></ion-icon>&nbsp;Attachments
+                        <ion-badge style="position: relative; bottom: 8px; right: 8px; height: 17px;width: auto;text-align: left !important;
+        background-color: #f19136">{{attachcount}}</ion-badge>
+                    </button>
+                    <button ion-button class="buthide" *ngIf="hide2==1" clear (click)="viewattachment()">
+                        <ion-icon name="caret-up-circle-outline"></ion-icon>&nbsp;&nbsp;Attachments
+                    </button>
+
+                </ion-col>
+                <ion-card *ngIf="hide1==1">
+
+                    <div class="slidingdiv" padding [innerHTML]="filehtml">
+
+
+                    </div>
+
+                </ion-card>
+
+                <div *ngIf="hide2==1" class="sliding2">
+
+                    <div *ngFor="let item of attachment" style="padding: 10px;">
+                        <button style="display: block; padding: 10px;" (click)="opendoc(item.FILE_NAME)">
+                          {{ item.FILE_NAME }}
+                        </button>
+                      </div>
+                </div>
+
+
+
+
+                <ion-card *ngIf="hide1==2">
+                    <div class="editedmode">
+                        <ion-icon name="create"></ion-icon>&nbsp;&nbsp;Edit Mode
+                    </div>
+
+
+                    <div id="test"
+                        style="-webkit-user-select:text; user-select:text; contenteditable:true; animation: slide 3s infinite; width: 300px; height: 150px; background-color: lightblue; position: relative; overflow: hidden;"
+                        [innerHTML]="filehtml">
+                    </div>
+
+                </ion-card>
+
+            </ion-row>
+
+
+
+            <ion-row *ngIf="attachcount==0" style="margin-top:15px !important">
+                <ion-col col-3></ion-col>
+                <ion-col col-6>
+                    <button ion-button class="but" *ngIf="hide1==0" clear (click)="opencontent()">
+                        <ion-icon name="document" color="mana_yellow;"></ion-icon>&nbsp;&nbsp; Show Content
+                    </button>
+                    <button ion-button class="buthide" *ngIf="hide1==1" clear (click)="opencontent()">
+                        <ion-icon name="caret-up-circle-outline"></ion-icon>&nbsp;&nbsp;Hide Content
+                    </button>
+                </ion-col>
+                <ion-col col-3></ion-col>
+                <ion-card *ngIf="hide1==1">
+                    <div class="slidingdiv" [innerHTML]="filehtml">
+
+                    </div>
+                </ion-card>
+
+                <ion-card *ngIf="hide1==2">
+                    <div class="editedmode">
+                        <ion-icon name="create"></ion-icon>&nbsp;&nbsp;Edit Mode
+                    </div>
+
+                    <div id="test"
+                        style="-webkit-user-select:text; user-select:text; contenteditable:true; animation: slide 3s infinite; width: 300px; height: 150px; background-color: lightblue; position: relative; overflow: hidden;"
+                        [innerHTML]="filehtml">
+                    </div>
+                </ion-card>
+            </ion-row>
+            <br />
+
+
+            <!--Workflow-->
+
+            <ion-grid style="border-radius: 5px;border:1px groove #ff0000;background-color:#efefef">
+                <ion-row>
+                    <ion-col size="4" class="gridview" *ngFor="let item of approverlist.pwa_det1; let j = index">
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Assigned'" name="checkmark-circle"
+                            style="font-size: 30px; color: gray;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Not Assigned'" name="remove-circle"
+                            style="font-size: 30px; color: gray;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Requested'" name="checkmark-circle"
+                            style="font-size: 30px; color: rgb(218, 148, 19);"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Recommended'" name="checkmark-circle"
+                            style="font-size: 30px; color: green;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Created' || item.STATUS.split('µ')[2]==''"
+                            name="create" style="font-size: 30px; color: green;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Need Discussion'" name="people"
+                            style="font-size: 30px; color: green;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Noted'" name="checkbox-outline"
+                            style="font-size: 30px; color: green;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Not Recommended'" name="close-circle"
+                            style="font-size: 30px; color: red;"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Reject'" name="checkmark-circle"
+                            style="font-size: 30px; color: rgb(247, 10, 10);"></ion-icon>
+                        <ion-icon *ngIf="item.STATUS.split('µ')[2]=='Replied'" name="checkmark-circle"
+                            style="font-size: 30px; color: rgb(189, 238, 144);"></ion-icon>
+                        <ion-icon class="skipicon"
+                            *ngIf="item.STATUS.split('µ')[2]=='Auto skipped'" name="play-skip-forward-outline"
+                            style="font-size: 30px;"></ion-icon>
+                        <div class="para1">{{item.STATUS.split('µ')[2]}}</div>
+                        <div class="para1" *ngIf="item.STATUS.split('µ')[2]==''">Created</div>
+                        <div class="para">{{j+1}}.{{item.STATUS.split('µ')[1]}}</div>
+                    </ion-col>
+
+                </ion-row>
+
+                <ion-row class="workflowdiv">
+                    <button ion-button class="workflowbtn" clear (click)="note_workflow()">
+                        <ion-icon name="people" style="color: #ff1c1c; font-size: 18px;"></ion-icon>&nbsp;&nbsp;Workflow
+                        History
+                    </button>
+                </ion-row>
+            </ion-grid>
+
+
+            <div *ngIf="notefrom=='Mynote'" class="floating-form Subtitle-1"
+                style="margin-top: 20px; padding: 10px; border: 1px solid #ddd; background-color: #f9f9f9; border-radius: 8px;">
+                <div style="position: relative;">
+                    <textarea class="remarkfield" [(ngModel)]=" Remarks" type="text" maxlength="50" placeholder="Remark"
+                        textwrap autofocus></textarea>
+                    <span class="highlight"></span>
+                </div>
+            </div>
+
+
+            <div *ngIf="notefrom=='Mynote'" style="text-align: center; margin-top: 15px;">
+                <button class="confirmbtn" ion-button color="danger" (click)="delete()">
+                    <ion-icon name="checkmark-done" color="mana_yellow"></ion-icon>&nbsp;Delete
+                </button>
+                <button class="confirmbtn" ion-button color="danger" (click)="exit()">
+                    <ion-icon name="exit" color="mana_yellow"></ion-icon>&nbsp;Exit
+                </button>
+            </div>
+
+
+        </ion-card-content>
+    </ion-card>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+</ion-content>

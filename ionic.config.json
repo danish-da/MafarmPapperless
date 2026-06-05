@@ -1,0 +1,7 @@
+{
+  "name": "GroupPaperless",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

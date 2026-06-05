@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true">
+<ion-header>
+  <ion-toolbar style="padding-top: 50px;">
+      <ion-buttons slot="start">
+          <ion-button (click)="exit()" style="color: #f9f9f9;">
+              <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+          </ion-button>
+      </ion-buttons>
+      <ion-title style="color: #f9f9f9;padding-left: 70px;">Note WorkFlow History</ion-title>
+      <ion-buttons slot="end">
+        <ion-menu-button autoHide="false" (click)="logout()" style="color: #f9f9f9;">
+            <ion-icon name="log-out-outline"></ion-icon>
+        </ion-menu-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+<!-- <ion-content  style="background-color:#efefef"> -->
+
+  <div class="timeline"  *ngFor="let item of approverlist.pwa_det; " >
+     <span class="workguy">
+        {{item.STATUS.split('µ')[0]}}
+     </span>
+      <div class="container right" >
+        <ion-card class="content">
+            <span class="dateflow">{{item.STATUS.split('µ')[1]}}</span>
+            <div class="workper">{{item.STATUS.split('µ')[2]}}</div>
+            <span class="worksta">{{item.STATUS.split('µ')[3]}}</span>
+            <p class="workre" *ngIf="item.STATUS.split('µ')[4]!='undefined'">{{item.STATUS.split('µ')[4]}}</p>
+        </ion-card>
+      </div>
+     </div>
+  </ion-content>

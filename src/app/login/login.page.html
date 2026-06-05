@@ -1,0 +1,28 @@
+<ion-content [fullscreen]="true">
+  <div class="asirvadLogo">
+    <img src="assets/imgs/mafil.jpg" />
+  </div>
+  <h1 class="essText">Paperless Module</h1>
+  <div>
+    <ion-card>
+      <ion-card-content>
+        <ion-input label="Employee Code" label-placement="floating" fill="outline" placeholder="Enter Employee Code"
+          color="danger" class="inputBox" maxlength="6" type="tel" (ionInput)="this.service.keyCheckNumber($event)"
+          [(ngModel)]="userId">
+        </ion-input>
+
+        <ion-input label="Password" label-placement="floating" fill="outline" placeholder="Enter Password"
+          color="danger" class="inputBox" maxlength="20" type="password" [(ngModel)]="password">
+          <ion-input-password-toggle slot="end" color="danger" *ngIf="passwordIcon === 'eye'">
+          </ion-input-password-toggle>
+        </ion-input>
+
+        <button class="btn" ion-button (click)="continue()">Login</button>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+  <div class="ver2"><span>Version {{v_value}}</span></div>
+
+
+</ion-content>

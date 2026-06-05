@@ -1,0 +1,71 @@
+@import 'src/global.scss';
+
+ion-content {
+    --ion-background-color: #FFFEFA;
+}
+
+.asirvadLogo {
+    margin-top: 10%;
+    text-align: center;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 30%;
+}
+
+.essText {
+    text-align: center;
+    color: $red-color;
+    font-weight: bold;
+    font-size: 24px;
+    font-family: $popins-font;
+}
+
+.segmentDiv {
+    margin: 20px 20px 20px 20px;
+}
+
+.segmentIon {
+    border-radius: 50px;
+    // border: 0.1px solid $red-color;
+    // box-shadow: rgba(17, 17, 26, 0.05) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 0px 8px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    font-family: $popins-font;
+}
+
+ion-card {
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    margin: 20px 20px 20px 20px;
+    border-radius: 10px;
+}
+
+.inputBox {
+    margin: 0 0 20px 0;
+    font-family: $popins-font;
+    color: #303030;
+}
+
+
+.version {
+    text-align: center;
+    font-size: 14px;
+    color: gray;
+    font-family: $popins-font;
+
+  }
+  @media (prefers-color-scheme: light) {
+    .ver2 {
+        text-align: center;
+        font-size: 14px;
+        color: #4c4949;
+        font-family: 'Poppins', sans-serif;
+      }
+  }
+  @media (prefers-color-scheme: dark) {
+  .ver2 {
+    text-align: center;
+    font-size: 14px;
+    color: #4c4949;
+    font-family: 'Poppins', sans-serif;
+  }
+}

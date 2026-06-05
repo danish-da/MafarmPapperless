@@ -1,0 +1,189 @@
+ion-toolbar {
+  --background: #d60129;
+}
+.profileHeader {
+  background-color: #ffffff;
+  border: 2px solid #e60000;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(230, 0, 0, 0.3);
+}
+
+.profile {
+  padding: 10px;
+  color: #e60000;
+  font-family: 'Arial', sans-serif;
+}
+
+.profileDetails {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 18px; /* For the first span */
+}
+
+.depDetails {
+  text-transform: capitalize;
+  font-size: 10px;
+  font-style: italic; /* For the second span */
+  -webkit-text-fill-color: #000000;
+  font-weight: bolder;
+}
+
+.recom {
+  font-size: 16px;
+  color: red;
+  background-color: white;
+  border: 1px solid red;
+  padding: 10px 20px;
+  margin: 10px;
+}
+
+.aft {
+  background-color: #d60129;
+  color: #ffc500;
+  font-size: 16px;
+  border: 1px solid #ffc500;
+  padding: 10px 20px;
+  margin: 10px;
+}
+.confirmbtn {
+  color: #fdd72b;
+  width: 120px;
+  margin: 5px;
+  padding: 8px;
+  background-color: #ff0000;
+  border: none;
+  border-radius: 6px;
+}
+.remarkfield {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #f5f5f5;
+}
+.workflowdiv {
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.workflowbtn {
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: transparent;
+  padding: 4px;
+  border: none;
+}
+.sliding2 {
+  border: 1px solid #efefef;
+  padding: 8px;
+  box-shadow: 8px 8px 8px #dad9d9;
+  -webkit-animation: moving 0.5s normal;
+  animation: moving 0.5s normal;
+  overflow-x: scroll !important;
+  overflow-y: scroll !important;
+  margin-top: -8px !important;
+  width: 100% !important;
+}
+
+.slidingdiv {
+  border: 1px solid #efefef;
+  padding: 8px;
+  box-shadow: 8px 8px 8px #dad9d9;
+  -webkit-animation: moving 0.5s normal;
+  animation: moving 0.5s normal;
+  overflow-x: scroll !important;
+  overflow-y: scroll !important;
+  margin-top: -8px !important;
+  width: 100% !important;
+  background-color: #ffffff;
+  -webkit-text-fill-color: #000000;
+}
+
+@-webkit-keyframes moving {
+  from {-webkit-transform: translateY(-50px);}
+  to {-webkit-transform: translateY(-10px);}
+}
+
+@keyframes moving {
+  from {transform: translateY(-50px);}
+  to {transform: translateY(-10px);}
+}
+
+
+
+.gridview
+{
+  border: 0.5px solid white !important;
+  text-align: center !important;
+
+}
+.para1
+{
+  color: #757575 !important;
+  font-size: 10px;
+}
+
+.para
+{
+  color: #1b1b1b !important;
+  font-size: 12px;
+}
+
+.skipicon
+{
+  width: 30px;
+  border: 1px solid white;
+  border-radius: 50% ;
+  background-color: rgb(247, 85, 10);
+  color: white !important;
+  font-size: 25px  !important;
+}
+/* General styles for both buttons */
+.but, .buthide {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  color: #000; /* Adjust as needed */
+  width: 150px; /* Set a fixed width */
+  text-align: center; /* Center the text */
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* Styles for the 'Show Content' button */
+.but {
+  background-color: #FFD700; /* mana_yellow equivalent */
+}
+
+.but:hover {
+  background-color: #FFC107; /* Slightly darker shade for hover */
+}
+
+/* Styles for the 'Hide Content' button */
+.buthide {
+  background-color: #D3D3D3; /* Light gray for contrast */
+}
+
+.buthide:hover {
+  background-color: #A9A9A9; /* Darker shade for hover */
+}
+
+/* Ensure proper alignment when only one button is visible */
+.hide1-0 .but {
+  display: inline-block;
+  margin: 0 auto; /* Center the button when it's alone */
+}
+
+.hide1-1 .buthide {
+  display: inline-block;
+  margin: 0 auto; /* Center the button when it's alone */
+}

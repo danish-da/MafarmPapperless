@@ -1,0 +1,226 @@
+<ion-content [fullscreen]="true">
+<ion-header>
+  <ion-header>
+    <ion-toolbar style="padding-top: 50px;">
+      <ion-buttons slot="start">
+        <ion-button (click)="goBack()">
+          <ion-icon name="arrow-back" style="font-size: 30px;color: #f9f9f9;"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+      <ion-title style="color: #f9f9f9;padding-left: 100px;">Paperless Home</ion-title>
+
+      <ion-buttons slot="end">
+        <ion-button *ngIf="searchoption==0" (click)="iconsearch()" style="font-size: 30px;color: #f9f9f9;">
+          <ion-icon name="search"></ion-icon>
+        </ion-button>
+        <ion-button *ngIf="searchoption==1" (click)="iconsearch()" style="font-size: 30px;">
+          <ion-icon name="close-circle"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+
+
+  <ion-toolbar padding style="background-color: white;">
+    <div>
+      <ion-segment *ngIf="searchoption==0" [(ngModel)]="note_segment" (ionChange)="segmentChanged($event)"
+        class="segbar">
+        <ion-segment-button style="color: #f9f9f9;" value="pendings">
+          Pendings
+          <ion-badge *ngIf="otherscount!=0" item-end>{{otherscount}}</ion-badge>
+        </ion-segment-button>
+        <ion-segment-button style="color: #f9f9f9;" value="mynotes">
+          My Notes
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-searchbar *ngIf="searchoption==1" (ionClear)="searchclear()" [(ngModel)]="search" animated=true
+        (ionInput)="note_globalsearch($event)" placeholder="NOTE ID OR SUBJECT"></ion-searchbar>
+
+    </div>
+  </ion-toolbar>
+</ion-header>
+<!-- <ion-content style="background-color:#efefef;"> -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content pullingIcon="refresh-outline" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div [ngSwitch]="note_segment">
+
+
+    <div *ngIf="searchoption==0">
+
+
+      <div *ngSwitchCase="'pendings'" class="pendingview">
+
+        <div *ngIf="alllist1.pwa_notifi==''" class="nonoteback">
+
+        </div>
+        <ion-list>
+          <ion-item padding *ngIf="alllist1.pwa_notifi!=''">
+            <ion-searchbar animated=true [(ngModel)]="terms" placeholder="NOTE ID OR SUBJECT"></ion-searchbar>
+          </ion-item>
+
+          <ion-item *ngIf="alllist1?.pwa_notifi && alllist1"
+            style="display: flex; justify-content: center; align-items: center; background-color: #f9f9f9; padding: 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+            <span style="display: inline-flex; align-items: center; gap: 15px; justify-content: center; flex: 1;">
+              <div class="redround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #ff4d4f;">
+              </div>
+              <p style="margin: 0; font-size: 14px; font-weight: bold; color: #ff4d4f;">HIGH</p>
+
+              <div class="medround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #ffa940;">
+              </div>
+              <p style="margin: 0; font-size: 14px; font-weight: bold; color: #ffa940;">MEDIUM</p>
+
+              <div class="yelround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #fadb14;">
+              </div>
+              <p style="margin: 0; font-size: 14px; font-weight: bold; color: #fadb14;">LOW</p>
+            </span>
+          </ion-item>
+
+
+
+          <ion-card *ngFor="let item of alllist1.pwa_notifi | search : terms"
+            style="border: 3px solid #efefef; margin: 10px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+            <ion-item button (click)="pendingnotesother(item.STATUS1.split('µ')[1],item.STATUS1.split('µ')[0])"
+              class="noteli" lines="none" style="border-radius: 12px;">
+              <ion-avatar slot="start" style="position: relative;">
+                <img *ngIf="item.STATUS1.split('µ')[3]==1" src="assets/imgs/note3.png"
+                  style="height: auto; width: auto; border-radius: 0%;">
+                <img *ngIf="item.STATUS1.split('µ')[3]==2" src="assets/imgs/note2.png"
+                  style="height: auto; width: auto; border-radius: 0%;">
+                <img *ngIf="item.STATUS1.split('µ')[3]==3" src="assets/imgs/note4.png"
+                  style="height: auto; width: auto; border-radius: 0;">
+
+                <!-- Abbreviation overlay in red -->
+                <div *ngIf="item.STATUS1.split('µ')[3]==1" class="Logchar"
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: bold; color: red;">
+                  {{item.STATUS1.split('µ')[0]}}
+                </div>
+                <div *ngIf="item.STATUS1.split('µ')[3]!=1" class="Logchar1"
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: bold; color: red;">
+                  {{item.STATUS1.split('µ')[0]}}
+                </div>
+              </ion-avatar>
+
+              <ion-label>
+                <h2 style="font-size: 18px; font-weight: bold; color: #333;">{{item.STATUS1.split('µ')[1]}}</h2>
+                <p style="font-size: 14px; color: #666;">{{item.STATUS1.split('µ')[2]}}</p>
+                <div class="ago" style="margin-top: 8px;">
+                  <ion-chip *ngIf="item.STATUS1.split('µ')[4].split('¥')[2]!=0"
+                    color="primary">{{item.STATUS1.split('µ')[4].split('¥')[2]}} Days ago</ion-chip>
+                  <ion-chip
+                    *ngIf="item.STATUS1.split('µ')[4].split('¥')[2]==0 && item.STATUS1.split('µ')[4].split('¥')[3]!=0"
+                    color="secondary">{{item.STATUS1.split('µ')[4].split('¥')[3]}} Hours ago</ion-chip>
+                  <ion-chip
+                    *ngIf="item.STATUS1.split('µ')[4].split('¥')[2]==0 && item.STATUS1.split('µ')[4].split('¥')[3]==0 && item.STATUS1.split('µ')[4].split('¥')[4] !=0"
+                    color="tertiary">{{item.STATUS1.split('µ')[4].split('¥')[4]}} Minutes ago</ion-chip>
+                  <ion-chip
+                    *ngIf="item.STATUS1.split('µ')[4].split('¥')[2]==0 && item.STATUS1.split('µ')[4].split('¥')[3]==0 && item.STATUS1.split('µ')[4].split('¥')[4] ==0 && item.STATUS1.split('µ')[4].split('¥')[5]!=0"
+                    color="success">{{item.STATUS1.split('µ')[4].split('¥')[5]}} Seconds ago</ion-chip>
+                </div>
+                <p style="font-size: 15px; margin-top: 8px; color: #d60129;font-weight: bolder;">Note Created by: </p>
+                <p><strong style="color: #555;">{{item.STATUS1.split('µ')[8]}}</strong></p>
+
+              </ion-label>
+
+              <ion-icon name="chevron-forward-outline" slot="end" style="font-size: 24px; color: #cfcdcd;"></ion-icon>
+            </ion-item>
+          </ion-card>
+
+
+
+
+        </ion-list>
+      </div>
+
+      <div *ngSwitchCase="'mynotes'">
+
+        <div *ngIf="alertList.pwa_notifi==''" class="mynonote">
+
+        </div>
+        <ion-card *ngFor="let item of alertList.pwa_notifi"
+          style="border: 3px solid #efefef; margin: 10px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+          <ion-item button text-wrap (click)="createdNote(item.STATUS.split('µ')[0])" lines="none"
+            style="border-radius: 12px;">
+            <ion-label>
+              <h2 style="font-size: 18px; font-weight: bold; color: #333;">{{item.STATUS.split('µ')[0]}}</h2>
+              <p style="font-size: 14px; color: #666;">{{item.STATUS.split('µ')[1]}}</p>
+              <ion-chip color="primary" style="margin-top: 8px;">{{item.STATUS.split('µ')[2]}}</ion-chip>
+            </ion-label>
+
+            <ion-thumbnail class="noteimg" slot="start" style="position: relative;">
+
+              <!-- Abbreviation overlay in red -->
+              <div class="Logchar3"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; font-weight: bolder; color: crimson; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+                <ion-icon name="document-text-outline" style="stroke-width: 2; stroke: black;"></ion-icon>
+              </div>
+
+            </ion-thumbnail>
+
+            <ion-icon name="chevron-forward-outline" slot="end" style="font-size: 24px; color: #cfcdcd;"></ion-icon>
+          </ion-item>
+        </ion-card>
+
+
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="searchoption==1" style="margin-top: 22px;">
+    <ion-item *ngIf="alllist1?.pwa_notifi && alllist1"
+      style="display: flex; justify-content: center; align-items: center; background-color: #f9f9f9; padding: 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+      <span style="display: inline-flex; align-items: center; gap: 15px; justify-content: center; flex: 1;">
+        <div class="redround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #ff4d4f;">
+        </div>
+        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #ff4d4f;">HIGH</p>
+
+        <div class="medround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #ffa940;">
+        </div>
+        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #ffa940;">MEDIUM</p>
+
+        <div class="yelround" style="width: 12px; height: 12px; border-radius: 50%; background-color: #fadb14;">
+        </div>
+        <p style="margin: 0; font-size: 14px; font-weight: bold; color: #fadb14;">LOW</p>
+      </span>
+    </ion-item>
+
+    <ion-card *ngFor="let item of searchdts.pwa_det"
+      style="border: 3px solid #efefef; margin: 10px; border-radius: 12px; box-shadow: 0 4px 8px rgba(255, 0, 0, 0.1);">
+      <ion-item button (click)="Note(item.NOTE_ID)" class="itborder" lines="none" style="border-radius: 12px;">
+        <ion-avatar slot="start" style="position: relative;">
+          <img *ngIf="item.PRIORITY==1" src="assets/imgs/note3.png"
+            style="height: auto; width: auto; border-radius: 0;">
+          <img *ngIf="item.PRIORITY==2" src="assets/imgs/note2.png"
+            style="height: auto; width: auto; border-radius: 0;">
+          <img *ngIf="item.PRIORITY==3" src="assets/imgs/note4.png"
+            style="height: auto; width: auto; border-radius: 0;">
+
+          <!-- Abbreviation overlay in red -->
+          <div class="Logchar"
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: bold; color: red;">
+            <ion-icon name="search"></ion-icon>
+          </div>
+        </ion-avatar>
+
+        <ion-label>
+          <h2 style="font-size: 18px; font-weight: bold; color: #333;">{{item.NOTE_ID}}</h2>
+          <p style="font-size: 14px; color: #666;">{{item.SUBJECT}}</p>
+          <div class="ago" style="margin-top: 8px;">
+            <ion-chip color="primary">{{item.STATUS}}</ion-chip>
+          </div>
+        </ion-label>
+
+        <ion-icon name="chevron-forward-outline" slot="end" style="font-size: 24px; color: #cfcdcd;"></ion-icon>
+      </ion-item>
+    </ion-card>
+
+
+  </div>
+
+</ion-content>

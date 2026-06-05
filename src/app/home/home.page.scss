@@ -1,0 +1,94 @@
+@import 'src/global.scss';
+
+ion-content {
+    --ion-background-color: #FFFEFA;
+}
+
+
+
+.empName {
+    float: left !important;
+    font-family: $popins-font;
+    margin: 10px 0px 0px 20px;
+    font-size: 14px;
+}
+
+.logout {
+    float: right;
+    font-family: $popins-font;
+    margin: 10px 20px 0px 0px;
+    font-size: 14px;
+}
+
+.headericon {
+    margin: 2px 0px 0px 5px;
+}
+
+
+.gridview {
+
+    border: 0.5px solid #ff0000 !important;
+    text-align: center !important;
+    margin: 5px;
+    border-radius: 10px;
+    box-shadow: rgba(250, 255, 202, 0.25) 0px 2px 5px -1px, rgba(229, 255, 0, 0.1) 0px 1px 3px -1px;
+    //height: 100px !important;
+
+}
+
+.para {
+    font-family: $popins-font;
+    font-size: 14px;
+}
+
+.card_img {
+    object-fit: contain;
+    width: 45px;
+    height: 45px;
+}
+
+[col-1] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 8.33333%;
+    -ms-flex: 0 0 8.33333%;
+    flex: 0 0 14.285714285714286%;
+    width: 14.285714285714286%;
+    max-width: 14.285714285714286%;
+}
+
+.col {
+    text-align: center;
+    padding: 5px;
+}
+
+
+
+.outer_list {
+    margin: 8px 0px;
+    padding: 2px;
+}
+
+.menu_item {
+    line-height: 24px;
+    padding: 4px 8px;
+}
+
+.menu_item ion-label.label.label-md {
+    margin: 0px;
+    padding: 0px;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.outer_list .card.card-md {
+    margin: 0px;
+    width: 100%
+}
+
+.card_content_list_item {
+    // padding-left: 8px;
+    font-size: 14px;
+    margin: 4px;
+    padding: 4px;
+    border-bottom: 1px solid #cccccc;
+}

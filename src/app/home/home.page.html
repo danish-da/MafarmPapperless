@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true">
+  <div>
+    <img src="assets/imgs/MACOM EVOLV.jpg" class="image_slides" />
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="column"><span class="empName">Hi&nbsp;{{empName}}</span></div>
+    <div class="column"><span (click)="logout()" class="logout">LOGOUT
+      <ion-icon name='log-out-outline' style="float: right;font-size: 20px;" class="headericon"></ion-icon>
+    </span></div>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col class="gridview" (click)="Open()" col-4>
+        <img src="../../../assets/imgs/note.png" class="card_img"/>
+        <div class="para">Paperless Notes</div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
